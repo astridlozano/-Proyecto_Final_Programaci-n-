@@ -12,7 +12,7 @@ package modelo;
 public interface IExportable {
    
     
-    // Devuelve los datos separados por comas, en una sola línea
+    // Devuelve los datos separados por comas, en una sola linea
     String toCSV();
 
 }

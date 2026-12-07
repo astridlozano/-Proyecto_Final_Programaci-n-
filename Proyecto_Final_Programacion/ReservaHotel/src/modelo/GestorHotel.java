@@ -10,15 +10,7 @@ package modelo;
  */
 public class GestorHotel {
     
-    //hola
     
-    //Hola soy Steph 
+  
     
-    //Finalizando SA
-    
-    //Hola steph
-    
-    //Que tal
-    
-    //Otra prueba
 }

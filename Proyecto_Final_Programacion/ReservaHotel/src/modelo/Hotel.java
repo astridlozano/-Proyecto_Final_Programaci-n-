@@ -155,6 +155,8 @@ public class Hotel implements IExportable {
     @Override
     public String toCSV() {
         return "Hotel Brisas del Caribe," + totalHabitaciones() + "," + contador + "," + calcularIngresos();
+        
+        //probando lo de la clase
     }
 }
  

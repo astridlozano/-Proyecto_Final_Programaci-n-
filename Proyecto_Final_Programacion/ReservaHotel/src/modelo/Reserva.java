@@ -18,32 +18,33 @@ public abstract class Reserva implements IExportable, IValidable {
     private String identidad;
     private String telefono;
     private int habitacion;
-    private LocalDate entrada;
-    private LocalDate salida;
+    private LocalDate entrada; //dia que llega el huesped
+    private LocalDate salida; //dia que se va el huesped
     private boolean clienteFrecuente;
     private boolean earlyCheckIn;
     private boolean desayuno;
-    private String atendidoPor;     // quién hizo la reserva (stephanie o astrid)
+    private String atendidoPor;     //quien hizo la reserva (stephanie o astrid)
     private String error = "";
 
     public Reserva(int codigo, String nombre, String identidad, String telefono, int habitacion,
             LocalDate entrada, LocalDate salida, boolean clienteFrecuente, boolean earlyCheckIn, boolean desayuno,
             String atendidoPor) {
         this.codigo = codigo;
+        
+        //Usamos los set para que cada dato se revise antes de guardarse
         setNombre(nombre);
         setIdentidad(identidad);
         setTelefono(telefono);
         setHabitacion(habitacion);
         setFechas(entrada, salida);
+        
         this.clienteFrecuente = clienteFrecuente;
         this.earlyCheckIn = earlyCheckIn;
         this.desayuno = desayuno;
         this.atendidoPor = atendidoPor;
     }
 
-    // ----------------- Métodos abstractos -----------------
-    // Cada clase hija los hace a su manera (polimorfismo)
-
+    //Cada clase hija los hace a su manera (polimorfismo)
     public abstract String getTipo();
 
     public abstract double getPrecioNoche();
@@ -56,16 +57,17 @@ public abstract class Reserva implements IExportable, IValidable {
 
     public abstract String getDetalle();
 
-    // ----------------- Métodos  -----------------
-
+    //Metodos
+    //Cuenta cuantas noches se queda el huesped
     public long getNoches() {
         if (entrada == null || salida == null) {
             return 0;
         }
+        //Cuenta los dias que hay entre la fecha de entrada y de la salida
         return ChronoUnit.DAYS.between(entrada, salida);
-    }
+    }//Fin de getNoches
 
-    // Total: lo que cobra cada clase hija más los extras de los checkbox
+    // El total es lo que cobra cada clase hija mas los extras de los checkbox
     public double calcularTotal() {
         double total = calcularCosto();
         if (earlyCheckIn) {
@@ -78,43 +80,43 @@ public abstract class Reserva implements IExportable, IValidable {
             total = total - total * 0.10;
         }
         return total;
-    }
+    }//Fin de calcularTotal
 
-    // true si la habitación está ocupada esa noche
+    // true si la habitacion esta ocupada esa noche
     public boolean ocupaFecha(LocalDate fecha) {
         return !fecha.isBefore(entrada) && fecha.isBefore(salida);
-    }
+    }//Fin de ocupaFecha
 
     // Esta parte del resumen es igual para todas las hijas
     public String resumenGeneral() {
         return "Reserva #" + codigo + " - " + getTipo()
-                + "\nHuésped: " + nombre
+                + "\nHuesped: " + nombre
                 + "\nIdentidad: " + identidad
-                + "\nTeléfono: " + telefono
-                + "\nHabitación: " + habitacion
+                + "\nTelefono: " + telefono
+                + "\nHabitacion: " + habitacion
                 + "\nCheck-In: " + entrada + "   Check-Out: " + salida
                 + "\nNoches: " + getNoches() + " x $" + getPrecioNoche()
                 + "\nAtendido por: " + atendidoPor;
-    }
+    }//Fin de resumenGeneral
 
-    // Guarda el mensaje de error (solo el primero)
+    //Guarda el mensaje de error (solo el primero)
     protected void agregarError(String mensaje) {
         if (error.equals("")) {
             error = mensaje;
         }
-    }
+    }//Fin de agregarError
 
-    // true si el texto son solo números (si no se puede convertir a número, no lo es)
+    //true si el texto son solo numeros (revisa letra por letra)
     private boolean sonNumeros(String texto) {
-        try {
-            Long.parseLong(texto); // como Integer.parseInt, pero para números largos
-            return !texto.startsWith("-");
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
+       for (int i = 0; i < texto.length(); i++){
+           if (!Character.isDigit(texto.charAt(i))){
+               return false; //encuentra algo que no es un numero
+           }
+       }
+       return true;
+    }//Fin de sonNumeros
 
-    // true si el texto tiene algún número (revisa letra por letra)
+    // true si el texto tiene algun numero (revisa letra por letra)
     private boolean tieneNumeros(String texto) {
         for (int i = 0; i < texto.length(); i++) {
             if (Character.isDigit(texto.charAt(i))) {
@@ -122,7 +124,7 @@ public abstract class Reserva implements IExportable, IValidable {
             }
         }
         return false;
-    }
+    }//Fin de tieneNumeros
 
     @Override
     public boolean esValido() {
@@ -141,8 +143,7 @@ public abstract class Reserva implements IExportable, IValidable {
                 + earlyCheckIn + "," + desayuno + "," + getDatoEspecifico() + "," + atendidoPor;
     }
 
-    // ----------------- Getters y setters con validación -----------------
-
+    //Getters y Setters
     public int getCodigo() {
         return codigo;
     }
@@ -156,7 +157,7 @@ public abstract class Reserva implements IExportable, IValidable {
         if (nombre.length() < 3) {
             agregarError("El nombre debe tener al menos 3 letras.");
         } else if (tieneNumeros(nombre)) {
-            agregarError("El nombre no puede llevar números.");
+            agregarError("El nombre no puede llevar numeros.");
         } else {
             this.nombre = nombre.replace(",", " "); // sin comas para no dañar el CSV
         }
@@ -169,7 +170,7 @@ public abstract class Reserva implements IExportable, IValidable {
     public void setIdentidad(String identidad) {
         identidad = identidad.trim();
         if (identidad.length() != 13 || !sonNumeros(identidad)) {
-            agregarError("La identidad debe tener 13 números, sin guiones.");
+            agregarError("La identidad debe tener 13 nuemros, sin guiones.");
         } else {
             this.identidad = identidad;
         }
@@ -182,7 +183,7 @@ public abstract class Reserva implements IExportable, IValidable {
     public void setTelefono(String telefono) {
         telefono = telefono.trim();
         if (telefono.length() != 8 || !sonNumeros(telefono)) {
-            agregarError("El teléfono debe tener 8 números, sin guiones.");
+            agregarError("El telefono debe tener 8 numeros, sin guiones.");
         } else {
             this.telefono = telefono;
         }
@@ -194,7 +195,7 @@ public abstract class Reserva implements IExportable, IValidable {
 
     public void setHabitacion(int habitacion) {
         if (habitacion <= 0) {
-            agregarError("Seleccione una habitación disponible.");
+            agregarError("Seleccione una habitacion disponible.");
         } else {
             this.habitacion = habitacion;
         }
@@ -212,7 +213,7 @@ public abstract class Reserva implements IExportable, IValidable {
         if (entrada == null || salida == null) {
             agregarError("Seleccione las fechas de Check-In y Check-Out.");
         } else if (!salida.isAfter(entrada)) {
-            agregarError("El Check-Out debe ser después del Check-In.");
+            agregarError("El Check-Out debe ser despues del Check-In.");
         } else if (ChronoUnit.DAYS.between(entrada, salida) > 30) {
             agregarError("Una reserva no puede pasar de 30 noches.");
         } else {

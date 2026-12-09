@@ -157,6 +157,7 @@ public class Hotel implements IExportable {
         return "Hotel Brisas del Caribe," + totalHabitaciones() + "," + contador + "," + calcularIngresos();
         
         //probando lo de la clase
+        //Prueba desde la rama de Astrid
     }
 }
  

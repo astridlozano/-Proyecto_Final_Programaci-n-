@@ -156,8 +156,6 @@ public class Hotel implements IExportable {
     public String toCSV() {
         return "Hotel Brisas del Caribe," + totalHabitaciones() + "," + contador + "," + calcularIngresos();
         
-        //probando lo de la clase
-        //Prueba desde la rama de Astrid
     }
 }
  

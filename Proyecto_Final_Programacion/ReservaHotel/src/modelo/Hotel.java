@@ -6,9 +6,12 @@ package modelo;
 
 import java.time.LocalDate;
 
-/**
+/*
  *
  * @author astri
+ * Aqui se guardan todas las reservas en un solo arreglo de tipo Reserva(la clase padre).
+ * En ese arreglo se mezclan objetos ReservaSencilla, ReservaDoble y ReservaSuite.
+ * Tambien implementa IExportable, asi la interfaz no es solo de las reservas.
  */
 public class Hotel implements IExportable {
     

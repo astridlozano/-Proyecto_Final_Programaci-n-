@@ -7,12 +7,17 @@ package modelo;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/**
- *
+/*
+ *Esta es la clase padre de todas las reservas.
+ * Aqui van los datos wue tienen todas: el huesped, las fechas y los extras.
+ * Es abstacta porque nunca se hace una reserva sola, siempre es una Secilla,
+ * una Doble o una Suite.
+ * 
  * @author astri
  */
 public abstract class Reserva implements IExportable, IValidable {
     
+    //Atributos
     private int codigo;
     private String nombre;
     private String identidad;
@@ -23,27 +28,27 @@ public abstract class Reserva implements IExportable, IValidable {
     private boolean clienteFrecuente;
     private boolean earlyCheckIn;
     private boolean desayuno;
-    private String atendidoPor;     //quien hizo la reserva (stephanie o astrid)
+    private String atendidoPor;     //quien hizo la reserva (Stephanie o astrid)
     private String error = "";
 
+    //Constructor
     public Reserva(int codigo, String nombre, String identidad, String telefono, int habitacion,
-            LocalDate entrada, LocalDate salida, boolean clienteFrecuente, boolean earlyCheckIn, boolean desayuno,
-            String atendidoPor) {
-        this.codigo = codigo;
-        
+            LocalDate entrada, LocalDate salida, boolean clienteFrecuente, boolean earlyCheckIn, 
+            boolean desayuno,String atendidoPor) {
+        this.codigo = codigo;       
         //Usamos los set para que cada dato se revise antes de guardarse
         setNombre(nombre);
         setIdentidad(identidad);
         setTelefono(telefono);
         setHabitacion(habitacion);
-        setFechas(entrada, salida);
-        
+        setFechas(entrada, salida);        
         this.clienteFrecuente = clienteFrecuente;
         this.earlyCheckIn = earlyCheckIn;
         this.desayuno = desayuno;
         this.atendidoPor = atendidoPor;
-    }
+    }//Fin de constructor
 
+    //Metodos abstractos
     //Cada clase hija los hace a su manera (polimorfismo)
     public abstract String getTipo();
 
@@ -71,23 +76,23 @@ public abstract class Reserva implements IExportable, IValidable {
     public double calcularTotal() {
         double total = calcularCosto();
         if (earlyCheckIn) {
-            total = total + 20;
+            total = total + 500;
         }
         if (desayuno) {
-            total = total + 12 * getNoches();
+            total = total + 300 * getNoches();
         }
         if (clienteFrecuente) {
-            total = total - total * 0.10;
+            total = total - total * 0.15; //premio por cada 5 visitas del cliente
         }
         return total;
     }//Fin de calcularTotal
 
-    // true si la habitacion esta ocupada esa noche
+    //True si la habitacion esta ocupada esa noche
     public boolean ocupaFecha(LocalDate fecha) {
         return !fecha.isBefore(entrada) && fecha.isBefore(salida);
     }//Fin de ocupaFecha
 
-    // Esta parte del resumen es igual para todas las hijas
+    //Esta parte del resumen es igual para todas las hijas
     public String resumenGeneral() {
         return "Reserva #" + codigo + " - " + getTipo()
                 + "\nHuesped: " + nombre
@@ -95,7 +100,7 @@ public abstract class Reserva implements IExportable, IValidable {
                 + "\nTelefono: " + telefono
                 + "\nHabitacion: " + habitacion
                 + "\nCheck-In: " + entrada + "   Check-Out: " + salida
-                + "\nNoches: " + getNoches() + " x $" + getPrecioNoche()
+                + "\nNoches: " + getNoches() + " x L" + getPrecioNoche()
                 + "\nAtendido por: " + atendidoPor;
     }//Fin de resumenGeneral
 
@@ -106,7 +111,7 @@ public abstract class Reserva implements IExportable, IValidable {
         }
     }//Fin de agregarError
 
-    //true si el texto son solo numeros (revisa letra por letra)
+    //Revisa letra por letra que todo sea numero
     private boolean sonNumeros(String texto) {
        for (int i = 0; i < texto.length(); i++){
            if (!Character.isDigit(texto.charAt(i))){
@@ -116,7 +121,7 @@ public abstract class Reserva implements IExportable, IValidable {
        return true;
     }//Fin de sonNumeros
 
-    // true si el texto tiene algun numero (revisa letra por letra)
+    //Revisa letra por letra si se colo algun numero
     private boolean tieneNumeros(String texto) {
         for (int i = 0; i < texto.length(); i++) {
             if (Character.isDigit(texto.charAt(i))) {
@@ -136,11 +141,12 @@ public abstract class Reserva implements IExportable, IValidable {
         return error;
     }
 
+    //Una reserva en una linea separada por comas para el archivo
     @Override
     public String toCSV() {
         return getTipo() + "," + codigo + "," + nombre + "," + identidad + "," + telefono + ","
-                + habitacion + "," + entrada + "," + salida + "," + clienteFrecuente + ","
-                + earlyCheckIn + "," + desayuno + "," + getDatoEspecifico() + "," + atendidoPor;
+                         + habitacion + "," + entrada + "," + salida + "," + clienteFrecuente + ","
+                         + earlyCheckIn + "," + desayuno + "," + getDatoEspecifico() + "," + atendidoPor;
     }
 
     //Getters y Setters
@@ -159,7 +165,7 @@ public abstract class Reserva implements IExportable, IValidable {
         } else if (tieneNumeros(nombre)) {
             agregarError("El nombre no puede llevar numeros.");
         } else {
-            this.nombre = nombre.replace(",", " "); // sin comas para no dañar el CSV
+            this.nombre = nombre; // sin comas para no dañar el CSV
         }
     }
 
@@ -230,25 +236,13 @@ public abstract class Reserva implements IExportable, IValidable {
         return clienteFrecuente;
     }
 
-    public void setClienteFrecuente(boolean clienteFrecuente) {
-        this.clienteFrecuente = clienteFrecuente;
-    }
-
     public boolean isEarlyCheckIn() {
         return earlyCheckIn;
-    }
-
-    public void setEarlyCheckIn(boolean earlyCheckIn) {
-        this.earlyCheckIn = earlyCheckIn;
     }
 
     public boolean isDesayuno() {
         return desayuno;
     }
-
-    public void setDesayuno(boolean desayuno) {
-        this.desayuno = desayuno;
-    }
-}
+}//Fin de abstract class Reserva
 
 

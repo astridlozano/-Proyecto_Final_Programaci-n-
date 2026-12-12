@@ -182,9 +182,9 @@ public class Hotel implements IExportable {
     public void reservasDePrueba() {
         LocalDate hoy = LocalDate.now();
         agregarReserva(new ReservaDoble(1, "Wendy Meraz", "0102198700388", "98765432", 201,
-                hoy, hoy.plusDays(3), false, false, true, 2, "Stephanie Cardona"));
+                hoy, hoy.plusDays(3), false, false, true, 1, "Stephanie Cardona"));
         agregarReserva(new ReservaSuite(2, "Carlos Serrano", "0104198600996", "33445566", 301,
-                hoy.plusDays(1), hoy.plusDays(4), true, true, false, 2, "Astrid Lozano"));
+                hoy.plusDays(1), hoy.plusDays(4), false, true, false, 2, "Astrid Lozano"));
         agregarReserva(new ReservaSencilla(3, "Karla Almendarez", "1101198500333", "88776655", 102,
                 hoy.plusDays(5), hoy.plusDays(7), false, false, false, 1, "Stephanie Cardona"));
         agregarReserva(new ReservaSencilla(4, "Wendy Meraz", "0102198700388", "98765432", 103,

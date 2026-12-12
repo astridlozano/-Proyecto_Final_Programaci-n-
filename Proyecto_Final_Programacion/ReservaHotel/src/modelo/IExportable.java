@@ -15,4 +15,4 @@ public interface IExportable {
     // Devuelve los datos separados por comas, en una sola linea
     String toCSV();
 
-}
+}//Fin de interface IExportable

@@ -3,12 +3,19 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vistas;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author MSI
  */
 public class FrmLogin extends javax.swing.JFrame {
+    
+    //Los usuarios que pueden entrar. En la posicion 0 esta Stephanie y en la 1 Astrid
+    private String[] usuarios = {"stephanie","astrid"};
+    private String[] nombres = {"Stephanie Cardona", "Astrid Lozano"};
+    private String clave = "1234";
+            
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
 
@@ -17,6 +24,8 @@ public class FrmLogin extends javax.swing.JFrame {
      */
     public FrmLogin() {
         initComponents();
+        setLocationRelativeTo(null);
+        getRootPane().setDefaultButton(jbIngresar); //asi con Enter tambien entra
     }
 
     /**
@@ -28,27 +37,153 @@ public class FrmLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        jpFondo = new javax.swing.JPanel();
+        jpLateral = new javax.swing.JPanel();
+        jlSistema = new javax.swing.JLabel();
+        jlHotel = new javax.swing.JLabel();
+        jlHotel2 = new javax.swing.JLabel();
+        jlLugar = new javax.swing.JLabel();
+        jlClase = new javax.swing.JLabel();
+        jlBienvenida = new javax.swing.JLabel();
+        jlInstruccion = new javax.swing.JLabel();
+        jlUsuario = new javax.swing.JLabel();
+        jtfUsuario = new javax.swing.JTextField();
+        jlClave = new javax.swing.JLabel();
+        jpfClave = new javax.swing.JPasswordField();
+        jbIngresar = new javax.swing.JButton();
+        jlAyuda = new javax.swing.JLabel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Iniciar sesion - HotelBrisas del Caribe");
+        setResizable(false);
+
+        jpFondo.setBackground(new java.awt.Color(255, 255, 255));
+        jpFondo.setPreferredSize(new java.awt.Dimension(640, 340));
+        jpFondo.setLayout(null);
+
+        jpLateral.setBackground(new java.awt.Color(16, 37, 66));
+        jpLateral.setLayout(null);
+
+        jlSistema.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jlSistema.setForeground(new java.awt.Color(230, 92, 25));
+        jlSistema.setText("SISTEMA DE RESERVAS");
+        jpLateral.add(jlSistema);
+        jlSistema.setBounds(30, 100, 230, 20);
+
+        jlHotel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jlHotel.setForeground(new java.awt.Color(255, 255, 255));
+        jlHotel.setText("Hotel Brisas");
+        jpLateral.add(jlHotel);
+        jlHotel.setBounds(30, 125, 230, 36);
+
+        jlHotel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jlHotel2.setForeground(new java.awt.Color(255, 255, 255));
+        jlHotel2.setText("del Caribe");
+        jpLateral.add(jlHotel2);
+        jlHotel2.setBounds(30, 160, 230, 36);
+
+        jlLugar.setForeground(new java.awt.Color(176, 196, 222));
+        jlLugar.setText("Roatan, Islas de la Bahia");
+        jpLateral.add(jlLugar);
+        jlLugar.setBounds(30, 205, 230, 20);
+
+        jlClase.setForeground(new java.awt.Color(176, 196, 222));
+        jlClase.setText("CEUTEC - Programacion Orientada a Objetos");
+        jpLateral.add(jlClase);
+        jlClase.setBounds(30, 300, 245, 20);
+
+        jpFondo.add(jpLateral);
+        jpLateral.setBounds(0, 0, 280, 340);
+
+        jlBienvenida.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jlBienvenida.setForeground(new java.awt.Color(16, 37, 66));
+        jlBienvenida.setText("Bienvenida");
+        jpFondo.add(jlBienvenida);
+        jlBienvenida.setBounds(320, 50, 280, 34);
+
+        jlInstruccion.setForeground(new java.awt.Color(108, 117, 125));
+        jlInstruccion.setText("Escriba su usuario y su clave");
+        jpFondo.add(jlInstruccion);
+        jlInstruccion.setBounds(320, 85, 280, 20);
+
+        jlUsuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jlUsuario.setText("Usuario");
+        jpFondo.add(jlUsuario);
+        jlUsuario.setBounds(320, 120, 280, 20);
+
+        jtfUsuario.setBackground(new java.awt.Color(255, 255, 255));
+        jpFondo.add(jtfUsuario);
+        jtfUsuario.setBounds(320, 140, 280, 30);
+
+        jlClave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jlClave.setText("Clave");
+        jpFondo.add(jlClave);
+        jlClave.setBounds(320, 180, 280, 20);
+
+        jpfClave.setBackground(new java.awt.Color(255, 255, 255));
+        jpFondo.add(jpfClave);
+        jpfClave.setBounds(320, 200, 280, 30);
+
+        jbIngresar.setBackground(new java.awt.Color(16, 37, 66));
+        jbIngresar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jbIngresar.setForeground(new java.awt.Color(255, 255, 255));
+        jbIngresar.setText("Iniciar sesion");
+        jbIngresar.addActionListener(this::jbIngresarActionPerformed);
+        jpFondo.add(jbIngresar);
+        jbIngresar.setBounds(320, 248, 280, 38);
+
+        jlAyuda.setForeground(new java.awt.Color(108, 117, 125));
+        jlAyuda.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jlAyuda.setText("Usuarios: stephanie / astrid - Clave: 1234");
+        jpFondo.add(jlAyuda);
+        jlAyuda.setBounds(320, 298, 280, 20);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(122, 122, 122)
+                .addComponent(jpFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(76, 76, 76)
+                .addComponent(jpFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jbIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbIngresarActionPerformed
+        // TODO add your handling code here:
+        String usuario = jtfUsuario.getText().trim();
+        String claveEscrita = new String(jpfClave.getPassword());
+        
+        //busca el usuario en el arreglo y revisa la clave
+        for (int i = 0; i < usuarios.length; i++) {
+            if (usuarios[i].equals(usuario) && clave.equals(claveEscrita)){ 
+              new FrmPrincipal(nombres[i]).setVisible(true);
+              this.dispose();
+              return;
+            }
+        }
+        JOptionPane.showMessageDialog(this, "Usuario o clave incorrectos.","Error",JOptionPane.ERROR_MESSAGE);
+        jpfClave.setText("");
+    }//GEN-LAST:event_jbIngresarActionPerformed
+
+    
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
+        /* Usa el tema Metal en vez de Nimbus porque Nimbus no deja ver los colores de los botones*/
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -65,10 +200,38 @@ public class FrmLogin extends javax.swing.JFrame {
         }
         //</editor-fold>
 
+        try{
+            for (javax.swing.UIManager.LookAndFeelInfo info: javax.swing.UIManager.getInstalledLookAndFeels()) {
+               if ("Metal".equals(info.getName())){
+                   javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                   break;
+               } 
+            }
+        }catch(ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex){
+            System.out.println("No se pudo poner el tema");
+        }
+        //</editor-fold>
+        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton jbIngresar;
+    private javax.swing.JLabel jlAyuda;
+    private javax.swing.JLabel jlBienvenida;
+    private javax.swing.JLabel jlClase;
+    private javax.swing.JLabel jlClave;
+    private javax.swing.JLabel jlHotel;
+    private javax.swing.JLabel jlHotel2;
+    private javax.swing.JLabel jlInstruccion;
+    private javax.swing.JLabel jlLugar;
+    private javax.swing.JLabel jlSistema;
+    private javax.swing.JLabel jlUsuario;
+    private javax.swing.JPanel jpFondo;
+    private javax.swing.JPanel jpLateral;
+    private javax.swing.JPasswordField jpfClave;
+    private javax.swing.JTextField jtfUsuario;
     // End of variables declaration//GEN-END:variables
 }

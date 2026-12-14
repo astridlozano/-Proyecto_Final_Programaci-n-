@@ -28,8 +28,8 @@ import modelo.ReservaSuite;
  */
 public class FrmPrincipal extends javax.swing.JFrame {
 
-
-    DefaultTableModel modelo;
+//Declara el modelo de la tabla, el hotel, el archivo, el usuario, las fechas y el estado de seleccion y guardado.
+    DefaultTableModel modelo; //Prepara los encabezados de la tabla y conecta el modelo con JTable
     private Hotel hotel = new Hotel("Hotel Brisas del Caribe");   // aqui esta el arreglo de reservas
     private File archivo = new File("reservas.csv");              // aqui se guardan las reservas
     private String usuario;                                        // la que entro al sistema
@@ -64,7 +64,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jlUsuario.setText("Usuario: " + usuario);
         jlFecha.setText("Hoy: " + LocalDate.now());
 
-        // si ya hay reservas guardadas las leo, si no pongo las de prueba
+        // Comprueba si hay un archivo guardado; si existe lo carga y, si no, utiliza reservas de prueba.
         if (archivo.exists()) {
             leerArchivo(archivo);
             jlMensaje.setText("Se cargaron las reservas guardadas en reservas.csv");
@@ -558,6 +558,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    //Detecta cuando un usuario intenta cerrar la ventana para revisar si hay cambios pendientes.
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         salir();
     }//GEN-LAST:event_formWindowClosing
@@ -678,7 +679,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 + "Astrid Valeria Lozano Almendarez", "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jmiAcercaDeActionPerformed
 
-
+     //Obtiene el tipo de habitacion y el dato especifico segun la seleccion del usuario.
     //FORMULARIO
 
     // segun el radio button marcado devuelvo el tipo
@@ -703,8 +704,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         }
     }//Fin de leerDatoPropio
 
-    // el radio button decide que clase hija se va a crear,
-    // por eso solo dejo activo el dato de esa clase
+    // Activa las opciones correspondientes al tipo de habitacion y actualiza las habitaciones y el total.
     private void cambiarTipo() {
         jcboCama.setEnabled(jrbSencilla.isSelected());
         jcboLavanderia.setEnabled(jrbDoble.isSelected());
@@ -716,7 +716,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         actualizarTotal();
     }//Fin de cambiarTipo
 
-    // en el combo solo pongo los cuartos de ese tipo que estan libres en esas fechas
+    // Busca y muestra solamente las habitaciones disponibles para el tipo y las fechas elegidas.
     private void cargarHabitaciones() {
         jcboHabitacion.removeAllItems();
         int[] lista = hotel.buscarHabitaciones(tipoSeleccionado());
@@ -739,8 +739,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         return hotel.getReserva(filaSeleccionada).getCodigo();
     }//Fin de codigoActual
 
-    // aqui se hace el new de la clase hija que toca segun el tipo
-    // lo uso cuando registro y tambien cuando leo el archivo
+    // Crea el objeto de la clase hija que corresponde al tipo de habitacion
     private Reserva crearReserva(String tipo, int codigo, String nombre, String identidad, String telefono,
             int habitacion, LocalDate entrada, LocalDate salida, boolean frecuente, boolean early,
             boolean desayuno, int datoPropio, String atendidoPor) {
@@ -753,7 +752,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         }
     }
 
-    // armo la reserva con lo que esta escrito en el formulario
+    // Crea el objeto de la clase hija que corresponde al tipo de habitaciones.
     private Reserva reservaDelFormulario(int codigo, String atendidoPor) {
         int habitacion = 0;
         if (jcboHabitacion.getSelectedItem() != null) {
@@ -776,6 +775,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jlDetalle.setText(r.getTipo() + ": " + r.getNoches() + " noche(s) x L " + String.format("%.2f", r.getPrecioNoche()));
     }//Fin de actualizarTotal
 
+    //Comprueba las visitas del huesped y determina si corresponde el descuento de cliente frecuente.
     // cada 5 visitas el cliente se gana el 15%, lo reviso con la identidad
     private void revisarDescuento() {
         if (filaSeleccionada != -1) {
@@ -796,6 +796,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         actualizarTotal();
     }//Fin de revisarDescuento
 
+    //Recibe la fecha seleccionada en el calendario y actuliza Check-In o Check-Out.
     // el calendario llama a este metodo cuando se escoge un dia
     public void ponerFecha(LocalDate fecha, boolean esEntrada) {
         if (esEntrada) {
@@ -812,6 +813,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         actualizarTotal();
     }//Fin de ponerFecha
 
+    //Restablece los campos para comenzar una nueva reserva
     // dejo todo en blanco para una reserva nueva
     private void limpiar() {
         filaSeleccionada = -1;
@@ -832,7 +834,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jtfNombre.requestFocus();
     }//Fin de limpiar
 
-    // paso los datos de la fila que le dieron clic al formulario
+    // Carga  en el formulario los datos dela fila elegida para consultar o modificarla.
     private void seleccionarReserva() {
         filaSeleccionada = jtReservas.getSelectedRow();
         if (filaSeleccionada == -1) {
@@ -874,6 +876,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jlMensaje.setText("Cambie los datos y presione Modificar.");
     }//Fin de seleccionarReserva
 
+    //Explica respectivamente el registro, la modificacion y la eliminacion de reservas, incluyendo sus validaciones
     private void registrar() {
         revisarDescuento();   // por si pegaron la identidad sin escribirla
         // la reserva queda a nombre de la que entro al sistema
@@ -938,7 +941,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         }
     }//Fin de eliminar
 
-    // recorro el arreglo y cada reserva me da su tipo y su total segun su clase (polimorfismo)
+    // Vuelve a llenar la tabla con las reservas actuales y actualiza los conteos e ingresos
     private void cargarTabla() {
         modelo.setRowCount(0);
         for (int i = 0; i < hotel.getContador(); i++) {
@@ -955,7 +958,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     //ARCHIVOS 
 
-    // escribo todas las reservas en el archivo, una por linea
+    // Guarda los encabezados y los datos de cada reserva en el archivo CSV
     private void escribirArchivo(File documento) {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(documento))) {
             bw.write("Tipo,Codigo,Nombre,Identidad,Telefono,Habitacion,Entrada,Salida,Frecuente,Early,Desayuno,DatoPropio,AtendidoPor");
@@ -970,7 +973,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         }//Fin del Catch
     }//Fin de escribirArchivo
 
-    // leo el archivo y con la columna Tipo se cual clase hija crear
+    // Lee el archivo CSV, separa sus campos y reconstruye cada reserva segun su tipo
     private void leerArchivo(File documento) {
         hotel.borrarTodo();
         try (BufferedReader br = new BufferedReader(new FileReader(documento))) {

@@ -5,27 +5,26 @@
 package vistas;
 import javax.swing.JOptionPane;
 
-/**
- *
+/*
+ *Ventana para entrar al sistema. Cada una tiene usuario.
  * @author MSI
  */
 public class FrmLogin extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
     
     //Los usuarios que pueden entrar. En la posicion 0 esta Stephanie y en la 1 Astrid
     private String[] usuarios = {"stephanie","astrid"};
     private String[] nombres = {"Stephanie Cardona", "Astrid Lozano"};
     private String clave = "1234";
             
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
-
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
         initComponents();
         setLocationRelativeTo(null);
-        getRootPane().setDefaultButton(jbIngresar); //asi con Enter tambien entra
+        getRootPane().setDefaultButton(jbIngresar); //asi con Enter tambien entra - agg
     }
 
     /**
@@ -57,6 +56,9 @@ public class FrmLogin extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Iniciar sesion - HotelBrisas del Caribe");
         setResizable(false);
+
+        jPanel1.setPreferredSize(new java.awt.Dimension(640, 340));
+        jPanel1.setLayout(null);
 
         jpFondo.setBackground(new java.awt.Color(255, 255, 255));
         jpFondo.setPreferredSize(new java.awt.Dimension(640, 340));
@@ -91,7 +93,7 @@ public class FrmLogin extends javax.swing.JFrame {
         jlClase.setForeground(new java.awt.Color(176, 196, 222));
         jlClase.setText("CEUTEC - Programacion Orientada a Objetos");
         jpLateral.add(jlClase);
-        jlClase.setBounds(30, 300, 245, 20);
+        jlClase.setBounds(20, 300, 245, 20);
 
         jpFondo.add(jpLateral);
         jpLateral.setBounds(0, 0, 280, 340);
@@ -111,8 +113,6 @@ public class FrmLogin extends javax.swing.JFrame {
         jlUsuario.setText("Usuario");
         jpFondo.add(jlUsuario);
         jlUsuario.setBounds(320, 120, 280, 20);
-
-        jtfUsuario.setBackground(new java.awt.Color(255, 255, 255));
         jpFondo.add(jtfUsuario);
         jtfUsuario.setBounds(320, 140, 280, 30);
 
@@ -120,8 +120,6 @@ public class FrmLogin extends javax.swing.JFrame {
         jlClave.setText("Clave");
         jpFondo.add(jlClave);
         jlClave.setBounds(320, 180, 280, 20);
-
-        jpfClave.setBackground(new java.awt.Color(255, 255, 255));
         jpFondo.add(jpfClave);
         jpfClave.setBounds(320, 200, 280, 30);
 
@@ -135,26 +133,11 @@ public class FrmLogin extends javax.swing.JFrame {
 
         jlAyuda.setForeground(new java.awt.Color(108, 117, 125));
         jlAyuda.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jlAyuda.setText("Usuarios: stephanie / astrid - Clave: 1234");
         jpFondo.add(jlAyuda);
         jlAyuda.setBounds(320, 298, 280, 20);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(122, 122, 122)
-                .addComponent(jpFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(76, 76, 76)
-                .addComponent(jpFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel1.add(jpFondo);
+        jpFondo.setBounds(0, 0, 640, 340);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
@@ -190,25 +173,13 @@ public class FrmLogin extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Metal".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        try{
-            for (javax.swing.UIManager.LookAndFeelInfo info: javax.swing.UIManager.getInstalledLookAndFeels()) {
-               if ("Metal".equals(info.getName())){
-                   javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                   break;
-               } 
-            }
-        }catch(ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex){
-            System.out.println("No se pudo poner el tema");
         }
         //</editor-fold>
         

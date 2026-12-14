@@ -1,0 +1,7 @@
+Tipo,Codigo,Nombre,Identidad,Telefono,Habitacion,Entrada,Salida,Frecuente,Early,Desayuno,DatoPropio,AtendidoPor
+Doble,1,Wendy Meraz,0102198700388,98765432,201,2026-12-13,2026-12-16,false,false,true,1,Stephanie Cardona
+Suite,2,Carlos Serrano,0104198600996,33445566,301,2026-12-14,2026-12-17,false,true,false,2,Astrid Lozano
+Sencilla,3,Karla Almendarez,1101198500333,88776655,102,2026-12-18,2026-12-20,false,false,false,1,Stephanie Cardona
+Sencilla,4,Wendy Meraz,0102198700388,98765432,103,2026-12-23,2026-12-25,false,false,false,0,Astrid Lozano
+Doble,5,Wendy Meraz,0102198700388,98765432,202,2026-12-28,2026-12-30,false,false,false,0,Stephanie Cardona
+Sencilla,6,Wendy Mera,0102198700388,98765432,104,2027-01-02,2027-01-04,false,false,true,0,Astrid Lozano

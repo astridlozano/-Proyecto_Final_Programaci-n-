@@ -9,9 +9,11 @@ import modelo.Reserva;
  */
 public class FrmComprobante extends javax.swing.JFrame {
 
+    //Recibe el objeto Reserva seleccionado y utiliza sus datos para llenar el comprobante.
     public FrmComprobante(Reserva r) {
         initComponents();
 
+        //Centra la ventana y muestra el codigo de la reserva en el titulo.
         setLocationRelativeTo(null);
         setTitle("Comprobante de la reserva #" + r.getCodigo());
 
@@ -25,10 +27,12 @@ public class FrmComprobante extends javax.swing.JFrame {
         jlEntrada.setText(r.getEntrada().toString());
         jlSalida.setText(r.getSalida().toString());
         jlNoches.setText(String.valueOf(r.getNoches()));
-        jlDetalle.setText(r.getDetalle());   // cada hija dice su propio detalle
+        jlDetalle.setText(r.getDetalle());   // Muestra el detalle especifico que devuelve la clase de reserva correspondiente.
 
-        //Junto los extras que tenga marcados
+        //Prepara una cadena para unir los servicios adicionales seleccionados.
         String extras = "";
+        
+        //Comprueba si el huesped seleciono el servisio y agrega su nombre al comprobante
         if (r.isEarlyCheckIn()) {
             extras = extras + "Early check-in  ";
         }
@@ -38,12 +42,17 @@ public class FrmComprobante extends javax.swing.JFrame {
         if (r.isClienteFrecuente()) {
             extras = extras + "Cliente frecuente -15%";
         }
+        
+        //Si no hay servicios adicionales seleccionados, muestra que no hay extras
         if (extras.equals("")) {
             extras = "Ninguno";
         }
         jlExtras.setText(extras);
 
+        //Muestra el total calculado para la reserva con dos cifras decimales
         jlTotal.setText("L " + String.format("%.2f", r.calcularTotal()));
+        
+        //Indica quien atendio o registro la reserva
         jlAtendido.setText("Atendido por: " + r.getAtendidoPor());
     }
 
@@ -290,6 +299,7 @@ public class FrmComprobante extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    //Cierra unicamente la ventana del comprobante
     private void jbCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCerrarActionPerformed
         this.dispose();
     }//GEN-LAST:event_jbCerrarActionPerformed

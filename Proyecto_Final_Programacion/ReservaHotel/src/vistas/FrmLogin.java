@@ -13,18 +13,20 @@ public class FrmLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
     
-    //Los usuarios que pueden entrar. En la posicion 0 esta Stephanie y en la 1 Astrid
+    //Guarda los usuarios autorizados (stephanie y astrid) y sus nombres relacionados por la misma posicion de los arreglos
     private String[] usuarios = {"stephanie","astrid"};
     private String[] nombres = {"Stephanie Cardona", "Astrid Lozano"};
-    private String clave = "1234";
+    private String clave = "1234"; //Almacena la clave que deben ingresar los usuarios autorizados.
             
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
         initComponents();
-        setLocationRelativeTo(null);
-        getRootPane().setDefaultButton(jbIngresar); //asi con Enter tambien entra - agg
+        
+        //Centra la ventana y permite iniciar sesion presionando Enter.
+        setLocationRelativeTo(null); 
+        getRootPane().setDefaultButton(jbIngresar); 
     }
 
     /**
@@ -144,19 +146,27 @@ public class FrmLogin extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    //Este metodo se ejecuta cuando se presiona el boton iniciar sesion.
     private void jbIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbIngresarActionPerformed
         // TODO add your handling code here:
+        
+        //Lee los datos escritos en los campos y prepara los textos para compararlos.
         String usuario = jtfUsuario.getText().trim();
         String claveEscrita = new String(jpfClave.getPassword());
         
-        //busca el usuario en el arreglo y revisa la clave
+        //Recorre los usuarios registrados para buscar el nombre escrito.
         for (int i = 0; i < usuarios.length; i++) {
+            
+            //Comprueba que el usuario y la clave concidan en la misma posicion.
             if (usuarios[i].equals(usuario) && clave.equals(claveEscrita)){ 
-              new FrmPrincipal(nombres[i]).setVisible(true);
+              new FrmPrincipal(nombres[i]).setVisible(true); //Si los datos son correctos,
+              //abre la ventana principal y le envia el nombre del susuario.
               this.dispose();
               return;
             }
         }
+        
+        //Si no se encuentra concidencia, muestra un mensaje de error y limpia el nombre del usuario.
         JOptionPane.showMessageDialog(this, "Usuario o clave incorrectos.","Error",JOptionPane.ERROR_MESSAGE);
         jpfClave.setText("");
     }//GEN-LAST:event_jbIngresarActionPerformed
@@ -165,6 +175,8 @@ public class FrmLogin extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    
+    //Busca el estilo visual Metal antre los estilos instalados y lo aplica a la interfaz
     public static void main(String args[]) {
         /* Usa el tema Metal en vez de Nimbus porque Nimbus no deja ver los colores de los botones*/
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -184,7 +196,7 @@ public class FrmLogin extends javax.swing.JFrame {
         //</editor-fold>
         
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));//Inicia la ventana de Login en el hilo de eventos de Swing.
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

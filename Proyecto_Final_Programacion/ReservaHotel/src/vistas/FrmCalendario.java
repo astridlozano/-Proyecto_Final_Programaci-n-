@@ -18,18 +18,23 @@ import modelo.Hotel;
 public class FrmCalendario extends javax.swing.JFrame implements ActionListener {
 
 
+    //Guarda las referencias a la ventana principal y al hotel para consultar disponibilidad y devolver la fecha seleccionada.
     private FrmPrincipal principal;
     private Hotel hotel;
+    
+    //Controla si se elige entrada o salida, la fecha minima, la fecha marcada y el mes que se muestra.
     private boolean esEntrada;          //True si estoy escogiendo el Check-In, false si es el Check-Out
     private LocalDate fechaMinima;      //Antes de esta fecha no se puede escoger
     private LocalDate fechaMarcada;     //La fecha que ya estaba escogida
     private LocalDate primerDia;        //El dia 1 del mes que estoy viendo
 
+    //Relaciona cada boton con la fecha que representa mediante la misma posicion de ambos.
     private JButton[] botones = new JButton[42];   // 6 semanas de 7 dias
     private LocalDate[] fechas = new LocalDate[42];
     private String[] meses = {"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
         "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"};
 
+    //Recibe los datos necesarios para mostrar el calendario y limitar las fechas seleccionables.
     //Los colores de los dias
     private Color libre = Color.WHITE;
     private Color conReservas = new Color(255, 236, 179);
@@ -53,7 +58,11 @@ public class FrmCalendario extends javax.swing.JFrame implements ActionListener 
         } else {
             setTitle("Escoja la fecha de Check-Out");
         }
+        
+        //Crea los nombres de los dias y los 42 botonees que forman la cuadricula.
         crearBotones();
+        
+        //Actualiza los numeros, fechas, colores y disponibilidad de los botones para el mes visible.
         mostrarMes();
     }
 
@@ -189,7 +198,7 @@ public class FrmCalendario extends javax.swing.JFrame implements ActionListener 
     private void mostrarMes() {
         jlMes.setText(meses[primerDia.getMonthValue() - 1] + " " + primerDia.getYear());
 
-        //El primer boton es el lunes de la semana donde empieza el mes
+        //Calcula desde que lunes debe comenzar la cuadricula del calendario.
         int diaSemana = primerDia.getDayOfWeek().getValue();   // 1 es lunes y 7 es domingo
         LocalDate inicio = primerDia.minusDays(diaSemana - 1);
 
@@ -201,7 +210,7 @@ public class FrmCalendario extends javax.swing.JFrame implements ActionListener 
             botones[i].setText(String.valueOf(fecha.getDayOfMonth()));
             botones[i].setToolTipText(ocupadas + " de " + hotel.contarHabitaciones() + " habitaciones ocupadas");
 
-            //El color depende de cuantas habitaciones estan ocupadas ese dia
+            //Consulta al objeto Hotel cuantas habitaciones estan ocupadas en cada fecha
             if (ocupadas == 0) {
                 botones[i].setBackground(libre);
             } else if (ocupadas < hotel.contarHabitaciones()) {
@@ -225,12 +234,12 @@ public class FrmCalendario extends javax.swing.JFrame implements ActionListener 
                 botones[i].setForeground(Color.WHITE);
             }
 
-            //Los dias que no se pueden escoger quedan desactivados
+            //Desactiva las fechas anteriores a la fecha minima permitida.
             botones[i].setEnabled(!fecha.isBefore(fechaMinima));
         }
     }
 
-    //Cuando le dan clic a un dia busco cual boton fue y mando la fecha
+    //Identifica el boton presionado, envia su fecha a FrmPrincipal y cierra el calendario.
     @Override
     public void actionPerformed(ActionEvent e) {
         for (int i = 0; i < 42; i++) {
